@@ -7,6 +7,9 @@ import skillmatchVideo from '../../assets/videos/skillmatch.mp4'
 import acroLogImagem from '../../assets/imagens/acrolog.png'
 import acroLogVideo from '../../assets/videos/acrolog.mp4'
 
+import servicosBosqueImagem from '../../assets/imagens/servicosdobairro.png'
+import servicosBosqueVideo from '../../assets/videos/servicosbosque.mp4'
+
 import closetExpressImagem from '../../assets/imagens/closetexpress.png'
 import closetExpressVideo from '../../assets/videos/closetexpress.mp4'
 
@@ -31,6 +34,21 @@ const projetos = [
         tecnologias: ['React', 'Vite', 'Node.js', 'Express', 'PostgreSQL', 'Neon', 'Better Auth', 'PWA'],
         descricao:
             'Aplicação full stack usada por instrutor de acrobacia aérea: horas de voo, manobras, avaliações e briefing. API REST no Render, PostgreSQL (Neon), login com Better Auth e migração de dados sem perdas.',
+    },
+    {
+        id: 'servicos-bosque-da-mata',
+        titulo: 'Serviços Bosque da Mata',
+        imagem: servicosBosqueImagem,
+        imagemAlt: 'Página inicial do catálogo de serviços do Bosque da Mata, com logo, busca e categorias',
+        videoUrl: servicosBosqueVideo,
+        deployUrl: 'https://servicosbosquedamata.netlify.app/',
+        repoUrl: 'https://github.com/aline-volpatto/servicos-do-bairro',
+        status: 'Em produção',
+        tecnologias: ['React', 'Vite', 'Vitest', 'Agentes de IA', 'Claude Code', 'Netlify', 'Acessibilidade'],
+        descricao:
+            'Catálogo de produtos e serviços dos moradores do Bosque da Mata e do BR Felice, em uso real pela comunidade.',
+        sobre:
+            'O problema: o catálogo de contatos dos empreendedores do bairro circulava como imagens no WhatsApp: difícil de pesquisar, de atualizar e de usar para entrar em contato. A solução: um site responsivo, com tema claro/escuro e foco em acessibilidade, usado pelos moradores no dia a dia. Busca por serviço, produto ou nome, tolerante a acentos e plural, com palavras-chave ocultas (quem busca "pães" encontra a padaria; "dentista" encontra as clínicas). 130+ contatos em 80 categorias, organizados de A a Z. Em cada telefone: celular com atalho para o WhatsApp e para ligar; fixo com atalho para ligar. Cadastro validado automaticamente: um contato com dados inválidos impede o deploy. Como usei IA: o projeto foi desenvolvido por agentes de IA (Claude Code), cada um com um papel: desenvolvedor, UX/UI, segurança e revisor de código. Eu atuei como líder técnica: defini requisitos e regras do projeto, configurei os agentes e suas permissões (eles podem criar branches e commits, mas não podem fazer push nem merge), conferi os dados e revisei e aprovei cada entrega. Os próprios agentes encontraram e corrigiram problemas reais, como contraste de foco abaixo do mínimo de acessibilidade, uma configuração de CI que permitiria merge sem aprovação e uma falha que fazia a busca perder letras ao digitar rápido. Qualidade: 240+ testes automatizados (Vitest e Testing Library), CI no GitHub Actions, Content Security Policy e headers de segurança, e deploy contínuo na Netlify.',
     },
     {
         id: 'skillmatch',
@@ -96,7 +114,7 @@ function Projetos() {
         <h2 className={styles.titulo}>Projetos</h2>
         <p className={styles.subtitulo}>
           Alguns dos projetos que desenvolvi, do front-end ao back-end,
-          incluindo uma aplicação em produção com usuário real.
+          incluindo aplicações em produção com usuários reais.
         </p>
 
         <div className={styles.grid}>
@@ -105,8 +123,9 @@ function Projetos() {
               key={projeto.id}
               titulo={projeto.titulo}
               imagem={projeto.imagem}
+              imagemAlt={projeto.imagemAlt}
               videoUrl={projeto.videoUrl}
-              descricao={projeto.descricao}
+              textoSobre={projeto.sobre || projeto.descricao}
               deployUrl={projeto.deployUrl}
               repoUrl={projeto.repoUrl}
               status={projeto.status}

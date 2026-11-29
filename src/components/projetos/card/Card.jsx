@@ -2,7 +2,7 @@ import { useCallback, useRef, useState } from 'react'
 import Modal from '../../modal/Modal'
 import styles from './Card.module.css'
 
-function Card({ titulo, imagem, videoUrl, descricao, deployUrl, repoUrl, status, tecnologias }) {
+function Card({ titulo, imagem, imagemAlt, videoUrl, textoSobre, deployUrl, repoUrl, status, tecnologias }) {
     const [modalAberto, setModalAberto] = useState(null)
     const botaoQueAbriu = useRef(null)
 
@@ -21,7 +21,7 @@ function Card({ titulo, imagem, videoUrl, descricao, deployUrl, repoUrl, status,
                 {imagem ? (
                     <img
                         src={imagem}
-                        alt={`Tela inicial do projeto ${titulo}`}
+                        alt={imagemAlt || `Tela inicial do projeto ${titulo}`}
                         className={styles.imagem}
                     />
                 ) : (
@@ -83,7 +83,7 @@ function Card({ titulo, imagem, videoUrl, descricao, deployUrl, repoUrl, status,
                 tipo={modalAberto}
                 titulo={titulo}
                 videoUrl={videoUrl}
-                texto={descricao}
+                texto={textoSobre}
                 botaoQueAbriu={botaoQueAbriu}
             />
         </article>
