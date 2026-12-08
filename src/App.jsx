@@ -4,6 +4,7 @@ import StackMarquee from './components/StackMarquee/StackMarquee'
 import About from './components/About/About'
 import Projetos from './components/projetos/Projetos'
 import Contact from './components/Contact/Contact'
+import BackToTop from './components/BackToTop/BackToTop'
 function App() {
   return (
     <>
@@ -13,6 +14,7 @@ function App() {
       <About />
       <Projetos />
       <Contact />
+      <BackToTop />
     </>
   )
 }
