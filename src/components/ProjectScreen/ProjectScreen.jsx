@@ -2,12 +2,6 @@ import { useRef, useState } from 'react'
 import Modal from '../modal/Modal'
 import styles from './ProjectScreen.module.css'
 
-function Icon({ type }) {
-  if (type === 'play') return <span aria-hidden="true">▶</span>
-  if (type === 'github') return <span aria-hidden="true">&lt; &gt;</span>
-  return <span aria-hidden="true">◎</span>
-}
-
 function ProjectScreen({ project, index, total }) {
   const [modalOpen, setModalOpen] = useState(false)
   const buttonRef = useRef(null)
@@ -29,20 +23,35 @@ function ProjectScreen({ project, index, total }) {
         <strong>{project.name}</strong>
         <span className={styles.status}><b className={isLive ? styles.live : ''} />{project.status}</span>
       </div>
-      <div className={styles.stage} style={{ backgroundColor: project.background }}>
-        <img className={styles.image} src={project.image} alt={`Captura de tela do projeto ${project.name}`} loading="lazy" style={{ objectFit: project.imageFit }} />
-        <div className={`container ${styles.overlay}`}>
-          <div className={styles.info}>
-            <h3>{project.name}</h3>
-            <p>{project.description}</p>
-            <span>{project.stack}</span>
+      <div className={styles.content}>
+        <div className={styles.projectDetails}>
+          <span className={styles.number} aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+          <span className={styles.detailStatus}><b className={isLive ? styles.live : ''} />{project.status}</span>
+          <h3>{project.name}</h3>
+          <p className={styles.description}>{project.description}</p>
+          <div className={styles.stack} aria-label={`Tecnologias usadas em ${project.name}`}>
+            {project.stack.split(' · ').map((technology) => <span key={technology}>{technology}</span>)}
           </div>
-          <div className={styles.actions}>
-            {project.website && <a href={project.website} target="_blank" rel="noreferrer"><Icon type="website" />Website</a>}
-            {project.github && <a href={project.github} target="_blank" rel="noreferrer"><Icon type="github" />GitHub</a>}
+          <div className={styles.links}>
+            {project.website && <a href={project.website} target="_blank" rel="noreferrer">Website ↗</a>}
+            {project.github && <a href={project.github} target="_blank" rel="noreferrer">GitHub ↗</a>}
             {project.privateCode && <span className={styles.private}>Código privado (cliente)</span>}
-            {project.video && <button ref={buttonRef} type="button" onClick={openModal}><Icon type="play" />Demonstração</button>}
+            {project.video && <button ref={buttonRef} type="button" onClick={openModal}>Demonstração ▶</button>}
           </div>
+        </div>
+        <div className={styles.panel} style={{ backgroundColor: project.panelColor }}>
+          <figure className={styles.browser}>
+            <div className={styles.browserBar}>
+              <div className={styles.dots} aria-hidden="true"><span /><span /><span /></div>
+              <span className={styles.address}>{project.displayUrl}</span>
+            </div>
+            <img
+              src={project.image}
+              alt={`Captura de tela do projeto ${project.name}`}
+              loading="lazy"
+              style={{ objectFit: project.imageFit, backgroundColor: project.background }}
+            />
+          </figure>
         </div>
       </div>
       <Modal aberto={modalOpen} aoFechar={closeModal} tipo="video" titulo={project.name} videoUrl={project.video} botaoQueAbriu={buttonRef} />
