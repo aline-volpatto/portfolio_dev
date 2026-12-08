@@ -1,0 +1,17 @@
+.contact {
+  padding-top: 112px;
+  border-top: 1px solid var(--color-dark-line);
+  background: var(--color-ink);
+  color: var(--color-on-dark);
+}
+
+.container { padding-bottom: 28px; }
+.eyebrow { color: #A89B8A; font: 13px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+h2 { max-width: 850px; margin-top: 24px; font-size: clamp(48px, 6vw, 80px); font-weight: 800; line-height: .98; letter-spacing: -.045em; }
+h2 span { color: var(--color-accent-light); font: 400 1.08em var(--font-serif); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 40px; }
+.actions a { min-height: 56px; display: inline-flex; align-items: center; padding: 0 24px; border-radius: var(--radius-pill); font-size: 16px; font-weight: 600; }
+.primary { background: var(--color-accent-light); color: var(--color-ink); }
+.secondary { border: 1px solid var(--color-ink-soft); }
+.footer { display: flex; justify-content: space-between; margin-top: 96px; padding: 18px 0; border-top: 1px solid var(--color-dark-line); color: #A89B8A; font: 12px var(--font-mono); }
+@media (max-width: 500px) { .footer { gap: 20px; flex-wrap: wrap; } }
