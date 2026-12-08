@@ -1,0 +1,113 @@
+.about {
+  padding: 104px 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+  gap: 72px;
+}
+
+h2 {
+  font-size: 56px;
+  font-weight: 800;
+  letter-spacing: -.04em;
+}
+
+.lead {
+  max-width: 650px;
+  margin-top: 28px;
+  font-size: 21px;
+  line-height: 1.55;
+}
+
+.body {
+  max-width: 650px;
+  margin-top: 20px;
+  color: var(--color-ink-soft);
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+.timeline {
+  margin-top: 40px;
+  list-style: none;
+}
+
+.timeline li {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 18px;
+  padding: 16px 0;
+  border-top: 1px solid var(--color-line-soft);
+}
+
+.timeline li:last-child {
+  border-bottom: 1px solid var(--color-line-soft);
+}
+
+time {
+  color: var(--color-muted);
+  font: 13px var(--font-mono);
+}
+
+.timeline strong,
+.timeline span {
+  display: block;
+}
+
+.timeline strong {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.timeline span {
+  margin-top: 4px;
+  color: var(--color-ink-soft);
+  font-size: 15px;
+}
+
+h3,
+.skillGroup p {
+  color: var(--color-accent);
+  font: 13px var(--font-mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.skills {
+  display: grid;
+  gap: 28px;
+  margin-top: 28px;
+}
+
+.skillGroup p {
+  margin-bottom: 10px;
+  color: var(--color-muted);
+  font-size: 12px;
+}
+
+.skillGroup > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skillGroup span {
+  padding: 7px 12px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  font-size: 14px;
+}
+
+@media (max-width: 700px) {
+  .about {
+    padding: 72px 0;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+}

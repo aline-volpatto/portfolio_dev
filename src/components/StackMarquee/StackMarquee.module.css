@@ -1,0 +1,31 @@
+.marquee {
+  overflow: hidden;
+  padding: 18px 0;
+  border-block: 1px solid var(--color-line);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: scroll 38s linear infinite;
+}
+
+.track > div {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.track span {
+  padding-inline: 18px;
+  color: var(--color-ink-soft);
+  font: 15px var(--font-mono);
+  white-space: nowrap;
+}
+
+@keyframes scroll {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track { animation: none; }
+}
