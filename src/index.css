@@ -4,32 +4,46 @@
   box-sizing: border-box;
 }
 
-:root {
-  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+html {
   scroll-behavior: smooth;
 }
 
-html, body, #root {
-  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+body,
+button,
+a {
+  font-family: var(--font-display);
 }
 
 body {
   min-height: 100vh;
-  background-color: var(--bg);
-  color: var(--text);
+  overflow-x: clip;
+  background: var(--color-bg);
+  color: var(--color-ink);
 }
 
-button,
 a {
-  -webkit-tap-highlight-color: transparent;
+  color: inherit;
+  text-decoration: none;
 }
 
 :focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--color-accent);
   outline-offset: 3px;
 }
 
-.container-conteudo {
-  width: min(100%, var(--content-max-width));
+.container {
+  width: min(100%, var(--container));
   margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+button {
+  border: 0;
+  cursor: pointer;
+}
+
+@media (max-width: 700px) {
+  :root {
+    --gutter: 24px;
+  }
 }
