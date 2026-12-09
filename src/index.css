@@ -47,3 +47,10 @@ button {
     --gutter: 24px;
   }
 }
+@media (max-width: 767px) {
+  .homeScreen {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh - 64px);
+  }
+}
