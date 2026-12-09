@@ -2,11 +2,11 @@
 .inner { display: flex; align-items: center; gap: 28px; }
 .logo { color: var(--color-ink); font-size: 20px; font-weight: 800; letter-spacing: -.03em; }
 .logo span { color: var(--color-accent); }
-nav { display: flex; gap: 24px; margin-left: auto; font-size: 15px; font-weight: 500; }
-nav a:hover { color: var(--color-accent); }
+.menuPanel { display: flex; gap: 24px; margin-left: auto; font-size: 15px; font-weight: 500; }
+.menuPanel a:hover { color: var(--color-accent); }
 .menuButton, .resumeLink, .emailLink, .linkIcon { display: none; }
-.mobileMenu { display: contents; }
-nav ul { display: flex; gap: 24px; margin: 0; padding: 0; list-style: none; }
+.menuInner, .menuContent { display: contents; }
+.menuPanel ul { display: flex; gap: 24px; margin: 0; padding: 0; list-style: none; }
 
 @media (max-width: 767px) {
   .header { position: sticky; top: 0; z-index: 30; height: 64px; padding: 0; border: 0; background: rgba(243,237,228,.92); backdrop-filter: blur(8px); }
@@ -19,19 +19,20 @@ nav ul { display: flex; gap: 24px; margin: 0; padding: 0; list-style: none; }
   .menuIconOpen i:first-child { transform: translateY(6px) rotate(45deg); }
   .menuIconOpen i:nth-child(2) { opacity: 0; }
   .menuIconOpen i:last-child { transform: translateY(-6px) rotate(-45deg); }
-  nav { width: 100%; order: 3; display: grid; grid-template-rows: 0fr; overflow: hidden; gap: 0; margin: 0; margin-left: 0; padding: 0; border: 0; background: transparent; font-size: inherit; font-weight: inherit; transition: grid-template-rows .2s ease; }
-  nav.menuOpen { grid-template-rows: 1fr; }
-  .mobileMenu { display: block; min-height: 0; overflow: hidden; padding: 8px 0 calc(16px + env(safe-area-inset-bottom)); border-top: 1px solid var(--color-line); background: var(--color-bg); }
-  nav ul { width: 100%; display: flex; flex-direction: column; gap: 0; margin: 0; padding: 0; list-style: none; }
-  nav li { width: 100%; }
-  nav li a { width: 100%; min-height: 56px; display: flex; align-items: center; gap: 14px; border-bottom: 1px solid var(--color-line); font-size: 18px; font-weight: 600; }
-  nav li a::after { content: '›'; margin-left: auto; color: var(--color-accent); font-size: 24px; }
+  .menuPanel { width: 100%; order: 3; display: grid; grid-template-rows: 0fr; gap: 0; margin: 0; font-size: inherit; font-weight: inherit; visibility: hidden; transition: grid-template-rows .2s ease, visibility 0s linear .2s; }
+  .menuPanel[data-open="true"] { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
+  .menuInner { display: block; min-height: 0; overflow: hidden; }
+  .menuContent { display: block; padding: 8px 0 calc(16px + env(safe-area-inset-bottom)); border-top: 1px solid var(--color-line); background: var(--color-bg); box-shadow: 0 12px 24px rgba(35, 28, 20, .08); }
+  .menuPanel ul { width: 100%; display: flex; flex-direction: column; gap: 0; margin: 0; padding: 0; list-style: none; }
+  .menuPanel li { width: 100%; }
+  .menuPanel li a { width: 100%; min-height: 56px; display: flex; align-items: center; gap: 14px; border-bottom: 1px solid var(--color-line); font-size: 18px; font-weight: 600; }
+  .menuPanel li a::after { content: '›'; margin-left: auto; color: var(--color-accent); font-size: 24px; }
   .linkIcon { width: 20px; height: 20px; display: block; flex: 0 0 20px; fill: none; stroke: var(--color-accent); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-  nav .resumeLink { width: 100%; min-height: 44px; display: flex; align-items: center; justify-content: center; margin-top: 16px; border: 1px solid var(--color-border-strong); border-radius: var(--radius-pill); font-size: 16px; }
-  nav .emailLink { min-height: 44px; display: flex; align-items: center; border: 0; color: var(--color-muted); font: 13px var(--font-mono); }
-  nav .resumeLink::after, nav .emailLink::after { content: none; }
+  .menuPanel .resumeLink { width: 100%; min-height: 44px; display: flex; align-items: center; justify-content: center; margin-top: 16px; border: 1px solid var(--color-border-strong); border-radius: var(--radius-pill); font-size: 16px; }
+  .menuPanel .emailLink { min-height: 44px; display: flex; align-items: center; border: 0; color: var(--color-muted); font: 13px var(--font-mono); }
+  .menuPanel .resumeLink::after, .menuPanel .emailLink::after { content: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .menuIcon i, nav { transition: none; }
+  .menuIcon i, .menuPanel { transition: none; }
 }
