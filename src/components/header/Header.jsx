@@ -53,7 +53,7 @@ function Header() {
   }
 
   return (
-    <header className={styles.header}>
+    <header className={`${styles.header} ${menuOpen ? styles.menuOpen : ''}`}>
       <div className={`container ${styles.inner}`}>
         <a className={styles.logo} href="#top">aline<span>.</span>volpatto</a>
         <button

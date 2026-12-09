@@ -9,8 +9,10 @@ nav a:hover { color: var(--color-accent); }
 nav ul { display: flex; gap: 24px; margin: 0; padding: 0; list-style: none; }
 
 @media (max-width: 767px) {
-  .header { position: sticky; top: 0; z-index: 30; height: auto; padding: 0; background: rgba(243,237,228,.92); backdrop-filter: blur(8px); }
-  .inner { min-height: 64px; height: auto; flex-wrap: wrap; padding-inline: 20px; }
+  .header { position: sticky; top: 0; z-index: 30; height: 64px; padding: 0; border: 0; background: rgba(243,237,228,.92); backdrop-filter: blur(8px); }
+  .header.menuOpen { height: auto; }
+  .inner { min-height: 64px; height: 64px; flex-wrap: wrap; padding-inline: 20px; }
+  .header.menuOpen .inner { height: auto; }
   .menuButton { position: relative; z-index: 3; min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin-left: auto; background: transparent; color: var(--color-ink); font-size: 16px; font-weight: 600; }
   .menuIcon { display: grid; width: 18px; height: 14px; align-content: space-between; gap: 4px; }
   .menuIcon i { width: 18px; height: 2px; display: block; background: currentColor; transform-origin: center; transition: transform .2s ease, opacity .2s ease; }
