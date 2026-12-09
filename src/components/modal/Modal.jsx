@@ -2,13 +2,22 @@ import { useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import styles from './Modal.module.css'
 
-function Modal({ aberto, aoFechar, tipo, titulo, videoUrl, texto, botaoQueAbriu }) {
+function Modal({ aberto, aoFechar, tipo, titulo, videoUrl, texto, botaoQueAbriu: lastTriggerRef }) {
     const botaoFechar = useRef(null)
+    const wasOpenRef = useRef(false)
 
     useEffect(() => {
-        if (!aberto) return
+        if (!aberto) {
+            if (wasOpenRef.current) {
+                lastTriggerRef.current?.focus({ preventScroll: true })
+                lastTriggerRef.current = null
+            }
+            wasOpenRef.current = false
+            return undefined
+        }
 
-        botaoFechar.current?.focus()
+        wasOpenRef.current = true
+        botaoFechar.current?.focus({ preventScroll: true })
 
         const aoPressionarTecla = (evento) => {
             if (evento.key === 'Escape') {
@@ -23,13 +32,7 @@ function Modal({ aberto, aoFechar, tipo, titulo, videoUrl, texto, botaoQueAbriu 
             document.removeEventListener('keydown', aoPressionarTecla)
             document.body.style.overflow = ''
         }
-    }, [aberto, aoFechar])
-
-    useEffect(() => {
-        if (!aberto) {
-            botaoQueAbriu.current?.focus()
-        }
-    }, [aberto, botaoQueAbriu])
+    }, [aberto, aoFechar, lastTriggerRef])
 
     if (!aberto) return null
 
