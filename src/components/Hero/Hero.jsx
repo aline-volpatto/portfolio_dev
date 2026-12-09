@@ -9,6 +9,7 @@ function Hero() {
           <h1 id="hero-title">Aline<br />Volpatto</h1>
           <p className={styles.eyebrow}>Desenvolvedora Full Stack Júnior</p>
         </div>
+        <div className={styles.heroCode} aria-hidden="true">&lt;/&gt;<span className={styles.heroCaret} /></div>
         <div className={styles.heroRow}>
           <div className={styles.actions}>
             <a className={styles.primary} href="#projetos">Ver projetos ↓</a>
