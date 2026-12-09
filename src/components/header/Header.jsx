@@ -15,10 +15,6 @@ function Header() {
 
     const links = [...(menuRef.current?.querySelectorAll('a') || [])]
     links[0]?.focus()
-    const previousOverflow = document.body.style.overflow
-    const previousPaddingRight = document.body.style.paddingRight
-    document.body.style.overflow = 'hidden'
-    document.body.style.paddingRight = `${window.innerWidth - document.documentElement.clientWidth}px`
 
     function handleKeyDown(event) {
       if (event.key === 'Escape') {
@@ -48,8 +44,6 @@ function Header() {
     return () => {
       document.removeEventListener('keydown', handleKeyDown)
       window.removeEventListener('resize', handleResize)
-      document.body.style.overflow = previousOverflow
-      document.body.style.paddingRight = previousPaddingRight
       window.dispatchEvent(new CustomEvent('portfolio-menu-toggle', { detail: { open: false } }))
     }
   }, [menuOpen])

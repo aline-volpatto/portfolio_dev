@@ -17,7 +17,7 @@ nav ul { display: flex; gap: 24px; margin: 0; padding: 0; list-style: none; }
   .menuIconOpen i:first-child { transform: translateY(6px) rotate(45deg); }
   .menuIconOpen i:nth-child(2) { opacity: 0; }
   .menuIconOpen i:last-child { transform: translateY(-6px) rotate(-45deg); }
-  nav { width: 100%; order: 3; display: grid; grid-template-rows: 0fr; overflow: hidden; padding: 0; margin: 0; border: 0; background: transparent; transition: grid-template-rows .2s ease; }
+  nav { width: 100%; order: 3; display: grid; grid-template-rows: 0fr; overflow: hidden; gap: 0; margin: 0; margin-left: 0; padding: 0; border: 0; background: transparent; font-size: inherit; font-weight: inherit; transition: grid-template-rows .2s ease; }
   nav.menuOpen { grid-template-rows: 1fr; }
   .mobileMenu { display: block; min-height: 0; overflow: hidden; padding: 8px 0 calc(16px + env(safe-area-inset-bottom)); border-top: 1px solid var(--color-line); background: var(--color-bg); }
   nav ul { width: 100%; display: flex; flex-direction: column; gap: 0; margin: 0; padding: 0; list-style: none; }
