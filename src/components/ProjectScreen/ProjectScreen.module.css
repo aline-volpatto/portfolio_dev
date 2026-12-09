@@ -272,7 +272,6 @@
     color: var(--color-muted);
     content: 'Acadêmico';
     font: 12px var(--font-mono);
-    text-transform: uppercase;
   }
 
   .detailStatus.live::after {
