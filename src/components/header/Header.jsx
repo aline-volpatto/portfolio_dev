@@ -5,16 +5,21 @@ function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const menuButtonRef = useRef(null)
   const menuRef = useRef(null)
+  const wasOpenRef = useRef(false)
 
   useEffect(() => {
     window.dispatchEvent(new CustomEvent('portfolio-menu-toggle', { detail: { open: menuOpen } }))
     if (!menuOpen) {
-      menuButtonRef.current?.focus()
+      if (wasOpenRef.current) {
+        menuButtonRef.current?.focus({ preventScroll: true })
+      }
+      wasOpenRef.current = false
       return undefined
     }
 
     const links = [...(menuRef.current?.querySelectorAll('a') || [])]
-    links[0]?.focus()
+    wasOpenRef.current = true
+    links[0]?.focus({ preventScroll: true })
 
     function handleKeyDown(event) {
       if (event.key === 'Escape') {
@@ -28,10 +33,10 @@ function Header() {
       const last = focusable[focusable.length - 1]
       if (event.shiftKey && document.activeElement === first) {
         event.preventDefault()
-        last.focus()
+        last.focus({ preventScroll: true })
       } else if (!event.shiftKey && document.activeElement === last) {
         event.preventDefault()
-        first.focus()
+        first.focus({ preventScroll: true })
       }
     }
 

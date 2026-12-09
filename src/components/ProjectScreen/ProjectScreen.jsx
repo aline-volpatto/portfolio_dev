@@ -1,20 +1,18 @@
-import { useRef, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import Modal from '../modal/Modal'
 import styles from './ProjectScreen.module.css'
 
 function ProjectScreen({ project, index, total }) {
   const [modalOpen, setModalOpen] = useState(false)
-  const buttonRef = useRef(null)
+  const lastTriggerRef = useRef(null)
   const isLive = project.status === 'Em produção'
 
   function openModal(event) {
-    buttonRef.current = event.currentTarget
+    lastTriggerRef.current = event.currentTarget
     setModalOpen(true)
   }
 
-  function closeModal() {
-    setModalOpen(false)
-  }
+  const closeModal = useCallback(() => setModalOpen(false), [])
 
   return (
     <section className={styles.screen} aria-label={`Projeto ${project.name}`}>
@@ -38,7 +36,7 @@ function ProjectScreen({ project, index, total }) {
             {project.website && <a href={project.website} target="_blank" rel="noreferrer">Website ↗</a>}
             {project.github && <a href={project.github} target="_blank" rel="noreferrer">GitHub ↗</a>}
             {project.privateCode && <span className={styles.private}>Código privado (cliente)</span>}
-            {project.video && <button ref={buttonRef} type="button" onClick={openModal}>Demonstração ▶</button>}
+            {project.video && <button type="button" onClick={openModal}>Demonstração ▶</button>}
           </div>
         </div>
         <div className={styles.panel} style={{ backgroundColor: project.panelColor }}>
@@ -56,7 +54,7 @@ function ProjectScreen({ project, index, total }) {
           </figure>
         </div>
       </div>
-      <Modal aberto={modalOpen} aoFechar={closeModal} tipo="video" titulo={project.name} videoUrl={project.video} botaoQueAbriu={buttonRef} />
+      <Modal aberto={modalOpen} aoFechar={closeModal} tipo="video" titulo={project.name} videoUrl={project.video} botaoQueAbriu={lastTriggerRef} />
     </section>
   )
 }
