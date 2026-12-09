@@ -67,24 +67,33 @@ function Header() {
           type="button"
           aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
           aria-expanded={menuOpen}
-          aria-controls="mobile-navigation"
+           aria-controls="mobile-menu"
           onClick={() => setMenuOpen((open) => !open)}
         >
           <span>{menuOpen ? 'Fechar' : 'Menu'}</span>
           <span className={`${styles.menuIcon} ${menuOpen ? styles.menuIconOpen : ''}`} aria-hidden="true"><i /><i /><i /></span>
         </button>
-        <nav id="mobile-navigation" ref={menuRef} className={menuOpen ? styles.menuOpen : ''} aria-label="Principal">
-          <div className={styles.mobileMenu}>
-            <ul>
-              <li><a href="#sobre" onClick={closeMenu}><svg className={styles.linkIcon} viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3" /><path d="M5 21a7 7 0 0 1 14 0" /></svg><span>Sobre</span></a></li>
-              <li><a href="#projetos" onClick={closeMenu}><svg className={styles.linkIcon} viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" /><rect x="14" y="4" width="6" height="6" /><rect x="4" y="14" width="6" height="6" /><rect x="14" y="14" width="6" height="6" /></svg><span>Projetos</span></a></li>
-              <li><a href="/curriculo-aline-volpatto.pdf" onClick={closeMenu}><svg className={styles.linkIcon} viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6zM15 3v4h4M12 10v7m-3-3 3 3" /></svg><span>Currículo</span></a></li>
-              <li><a href="#contato" onClick={closeMenu}><svg className={styles.linkIcon} viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4 7 8 6 8-6" /></svg><span>Contato</span></a></li>
-            </ul>
-            <a className={styles.resumeLink} href="/curriculo-aline-volpatto.pdf" download="Aline-Volpatto-Curriculo.pdf" onClick={closeMenu}>Baixar currículo</a>
-            <a className={styles.emailLink} href="mailto:acvolpatto@gmail.com" onClick={closeMenu}>acvolpatto@gmail.com</a>
-          </div>
-        </nav>
+         <div
+           className={styles.menuPanel}
+           data-open={menuOpen}
+           id="mobile-menu"
+           ref={menuRef}
+           inert={!menuOpen}
+           aria-label="Principal"
+         >
+           <div className={styles.menuInner}>
+             <div className={styles.menuContent}>
+               <ul>
+               <li><a href="#sobre" onClick={closeMenu}><svg className={styles.linkIcon} viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3" /><path d="M5 21a7 7 0 0 1 14 0" /></svg><span>Sobre</span></a></li>
+               <li><a href="#projetos" onClick={closeMenu}><svg className={styles.linkIcon} viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" /><rect x="14" y="4" width="6" height="6" /><rect x="4" y="14" width="6" height="6" /><rect x="14" y="14" width="6" height="6" /></svg><span>Projetos</span></a></li>
+               <li><a href="/curriculo-aline-volpatto.pdf" onClick={closeMenu}><svg className={styles.linkIcon} viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6zM15 3v4h4M12 10v7m-3-3 3 3" /></svg><span>Currículo</span></a></li>
+               <li><a href="#contato" onClick={closeMenu}><svg className={styles.linkIcon} viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4 7 8 6 8-6" /></svg><span>Contato</span></a></li>
+               </ul>
+               <a className={styles.resumeLink} href="/curriculo-aline-volpatto.pdf" download="Aline-Volpatto-Curriculo.pdf" onClick={closeMenu}>Baixar currículo</a>
+               <a className={styles.emailLink} href="mailto:acvolpatto@gmail.com" onClick={closeMenu}>acvolpatto@gmail.com</a>
+             </div>
+           </div>
+         </div>
       </div>
     </header>
   )
