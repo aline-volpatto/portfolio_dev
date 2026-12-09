@@ -9,8 +9,10 @@ function App() {
   return (
     <>
       <Header />
-      <Hero />
-      <StackMarquee />
+      <div className="homeScreen">
+        <Hero />
+        <StackMarquee />
+      </div>
       <About />
       <Projetos />
       <Contact />

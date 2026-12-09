@@ -9,6 +9,7 @@
 .eyebrow { color: #A89B8A; font: 13px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
 h2 { max-width: 850px; margin-top: 24px; font-size: clamp(48px, 6vw, 80px); font-weight: 800; line-height: .98; letter-spacing: -.045em; }
 h2 span { color: var(--color-accent-light); font: 400 1.08em var(--font-serif); }
+.availabilityText { max-width: 520px; margin-top: 16px; color: var(--color-on-dark-soft); font-size: 18px; line-height: 1.5; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 40px; }
 .actions a { min-height: 56px; display: inline-flex; align-items: center; padding: 0 24px; border-radius: var(--radius-pill); font-size: 16px; font-weight: 600; }
 .primary { background: var(--color-accent-light); color: var(--color-ink); }

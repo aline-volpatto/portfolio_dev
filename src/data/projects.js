@@ -6,8 +6,6 @@ import skillmatchImage from '../assets/imagens/skillmatch.png'
 import skillmatchVideo from '../assets/videos/skillmatch.mp4'
 import tuaregImage from '../assets/imagens/tuaregstore.png'
 import tuaregVideo from '../assets/videos/tuaregstore.mp4'
-import closetImage from '../assets/imagens/closetexpress.png'
-import closetVideo from '../assets/videos/closetexpress.mp4'
 
 export const projects = [
   {
@@ -68,18 +66,5 @@ export const projects = [
     displayUrl: 'tuareg-store.netlify.app',
     website: 'https://tuareg-store.netlify.app/',
     github: 'https://github.com/aline-volpatto/tuareg_store',
-  },
-  {
-    id: 'closet-express',
-    name: 'Closet Express',
-    status: 'Projeto acadêmico',
-    description: 'Checkout em etapas com validação de dados.',
-    stack: 'React · React Hook Form · Zod',
-    image: closetImage,
-    video: closetVideo,
-    imageFit: 'cover',
-    background: '#FAF6EE',
-    panelColor: '#E9E1D3',
-    displayUrl: 'closet-express · demonstração',
   },
 ]
