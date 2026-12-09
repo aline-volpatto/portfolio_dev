@@ -31,34 +31,6 @@ nav a:hover {
   color: var(--color-accent);
 }
 
-.availability {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 13px;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-pill);
-  white-space: nowrap;
-  font: 12px var(--font-mono);
-}
-
-.availability span {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--color-success);
-  animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: .35; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .availability span { animation: none; }
-}
-
 @media (max-width: 800px) {
   .inner {
     flex-wrap: wrap;
@@ -78,7 +50,4 @@ nav a:hover {
     gap: 12px 18px;
   }
 
-  .availability {
-    margin-left: auto;
-  }
 }

@@ -11,10 +11,6 @@ function Header() {
           <a href="/curriculo-aline-volpatto.pdf">Currículo</a>
           <a href="#contato">Contato</a>
         </nav>
-        <div className={styles.availability}>
-          <span aria-hidden="true" />
-          Disponível · Tijucas, SC
-        </div>
       </div>
     </header>
   )
