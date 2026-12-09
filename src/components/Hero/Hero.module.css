@@ -51,6 +51,10 @@ h1 {
   border: 1px solid var(--color-border-strong);
 }
 
+.linkArrow {
+  display: none;
+}
+
 .photo {
   width: 300px;
   height: 486px;
@@ -68,5 +72,108 @@ h1 {
     max-width: 300px;
     height: auto;
     aspect-ratio: 300 / 486;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero {
+    min-height: calc(100svh - 64px - 52px);
+    padding: 8px 0 24px;
+  }
+
+  .content {
+    min-height: calc(100svh - 64px - 52px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 48%;
+    grid-template-rows: auto 1fr auto;
+    gap: 20px;
+    padding-inline: 20px 0;
+  }
+
+  .copy {
+    display: contents;
+  }
+
+  h1 {
+    grid-column: 1 / -1;
+    margin: 0 20px;
+    font-size: clamp(52px, 17.6vw, 72px);
+    line-height: .9;
+    letter-spacing: -.055em;
+    font-weight: 800;
+    white-space: normal;
+  }
+
+  .eyebrow {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+    max-width: 150px;
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.5;
+    letter-spacing: .08em;
+  }
+
+  .actions {
+    grid-column: 1;
+    grid-row: 3;
+    align-self: end;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .actions a {
+    min-width: 0;
+    width: 100%;
+    min-height: 44px;
+    justify-content: space-between;
+    padding: 0;
+    border-radius: 0;
+    font-size: 15px;
+  }
+
+  .actions .primary {
+    min-height: 48px;
+    justify-content: center;
+    padding: 0 16px;
+    border-radius: var(--radius-pill);
+  }
+
+  .actions .secondary {
+    border: 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .linkArrow {
+    display: inline;
+    color: var(--color-accent);
+    font-size: 18px;
+  }
+
+  .photo {
+    grid-column: 2;
+    grid-row: 2 / 4;
+    align-self: stretch;
+    width: 100%;
+    max-width: 220px;
+    height: auto;
+    min-height: 300px;
+    object-fit: cover;
+    object-position: 42% 24%;
+    border-radius: 24px 0 0 24px;
+  }
+}
+
+@media (max-width: 767px) and (max-height: 640px) {
+  h1 {
+    font-size: clamp(44px, 14vw, 56px);
+  }
+
+  .content {
+    min-height: 260px;
   }
 }
