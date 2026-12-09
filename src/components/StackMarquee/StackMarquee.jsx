@@ -6,8 +6,8 @@ function StackMarquee() {
   return (
     <div className={styles.marquee} aria-label="Tecnologias">
       <div className={styles.track}>
-        <div>{stack.map((item) => <span key={item}>✦ {item}</span>)}</div>
-        <div aria-hidden="true">{stack.map((item) => <span key={item}>✦ {item}</span>)}</div>
+        <ul>{stack.map((item) => <li key={item}>{item}</li>)}</ul>
+        <ul aria-hidden="true">{stack.map((item) => <li key={item}>{item}</li>)}</ul>
       </div>
     </div>
   )
