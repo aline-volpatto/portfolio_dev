@@ -25,8 +25,10 @@ function ProjectScreen({ project, index, total }) {
       </div>
       <div className={styles.content}>
         <div className={styles.projectDetails}>
-          <span className={styles.number} aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-          <span className={styles.detailStatus}><b className={isLive ? styles.live : ''} />{project.status}</span>
+          <div className={styles.projectTopRow}>
+            <span className={styles.number} aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <span className={`${styles.detailStatus} ${isLive ? styles.live : ''}`}><b className={isLive ? styles.live : ''} />{project.status}</span>
+          </div>
           <h3>{project.name}</h3>
           <p className={styles.description}>{project.description}</p>
           <div className={styles.stack} aria-label={`Tecnologias usadas em ${project.name}`}>
